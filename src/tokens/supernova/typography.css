@@ -1,0 +1,855 @@
+.type-body-small 
+, .input-textField-type-small, .dropdown-listItem-type-small, .input-helperText-type, .chip-type-small, .input-label-type-small, .checkbox-type-small, .radioButton-type-small, .pag-control-type-small {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-50);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.type-body-bold-small 
+, .button-type-small, .button-type-xSmall, .dropdown-listItem-type-heading-small, .datePicker-calendarMenu-type, .datePicker-calendarDay-type, .datePicker-calendarDate-type, .pag-number-type-small {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-50);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.type-body-xSmall 
+, .input-label-type-large-focused, .table-headerDataCell-type-secondary {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-25);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.type-body-bold-xSmall 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-25);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.type-heading-small 
+, .sectionHeader-type-h4 {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.type-body-large 
+, .nav-button-type, .tab-type-primary, .chip-type-medium, .datePicker-type-heading, .input-label-type-large, .input-textField-type-large, .dropdown-listItem-type-large {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-200);
+  line-height: var(--font-lineHeight-200);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.type-body-bold-large 
+, .nav-slogan-type, .tab-type-secondary, .button-type-large, .dropdown-listItem-type-heading-large {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-200);
+  line-height: var(--font-lineHeight-200);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.type-heading-large 
+, .modal-modalHeader-type-heading, .sectionHeader-type-h2 {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-300);
+  line-height: var(--font-lineHeight-300);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+/* Default body text */
+.type-body-medium 
+, .toast-type-body, .checkbox-type-medium, .radioButton-type-medium, .input-textField-type-medium, .input-label-type-medium, .dropdown-listItem-type-medium, .filter-item-type-1, .filter-item-type-2, .table-bodyDataCell-type-primary, .pag-control-type-medium, .transferList-item-type {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.type-body-bold-medium 
+, .toast-type-heading, .button-type-medium, .table-headerDataCell-type-primary, .dropdown-listItem-type-heading-medium, .pag-number-type-medium {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.type-heading-medium 
+, .sectionHeader-type-h3 {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-200);
+  line-height: var(--font-lineHeight-200);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.type-heading-xLarge 
+, .sectionHeader-type-h1 {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-400);
+  line-height: var(--font-lineHeight-400);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.button-type-small 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-50);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.button-type-xSmall 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-50);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.nav-button-type 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-200);
+  line-height: var(--font-lineHeight-200);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.nav-slogan-type 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-200);
+  line-height: var(--font-lineHeight-200);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.input-textField-type-small 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-50);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.dropdown-listItem-type-small 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-50);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.dropdown-listItem-type-heading-small 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-50);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.input-helperText-type 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-50);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.tab-type-primary 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-200);
+  line-height: var(--font-lineHeight-200);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.tab-type-secondary 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-200);
+  line-height: var(--font-lineHeight-200);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.toast-type-heading 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.toast-type-body 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.chip-type-medium 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-200);
+  line-height: var(--font-lineHeight-200);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.chip-type-small 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-50);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.datePicker-calendarMenu-type 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-50);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.datePicker-calendarDay-type 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-50);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.datePicker-calendarDate-type 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-50);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.datePicker-type-heading 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-200);
+  line-height: var(--font-lineHeight-200);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.modal-modalHeader-type-heading 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-300);
+  line-height: var(--font-lineHeight-300);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.checkbox-type-medium 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.radioButton-type-medium 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.button-type-large 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-200);
+  line-height: var(--font-lineHeight-200);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.button-type-medium 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.input-label-type-large 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-200);
+  line-height: var(--font-lineHeight-200);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.input-textField-type-large 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-200);
+  line-height: var(--font-lineHeight-200);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.input-label-type-large-focused 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-25);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.dropdown-listItem-type-large 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-200);
+  line-height: var(--font-lineHeight-200);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.dropdown-listItem-type-heading-large 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-200);
+  line-height: var(--font-lineHeight-200);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.table-headerDataCell-type-primary 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.table-headerDataCell-type-secondary 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-25);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.input-textField-type-medium 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.input-label-type-medium 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.input-label-type-small 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-50);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.sectionHeader-type-h1 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-400);
+  line-height: var(--font-lineHeight-400);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.sectionHeader-type-h2 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-300);
+  line-height: var(--font-lineHeight-300);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.sectionHeader-type-h3 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-200);
+  line-height: var(--font-lineHeight-200);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.sectionHeader-type-h4 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.dropdown-listItem-type-heading-medium 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.dropdown-listItem-type-medium 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.checkbox-type-small 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-50);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.radioButton-type-small 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-50);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.filter-item-type-1 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.filter-item-type-2 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.table-bodyDataCell-type-primary 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.pag-control-type-medium 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.pag-number-type-medium 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.pag-control-type-small 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-50);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.pag-number-type-small 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-size: var(--font-size-50);
+  line-height: var(--font-lineHeight-50);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+
+.transferList-item-type 
+ {
+  
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: 'wght' 400;
+  font-size: var(--font-size-100);
+  line-height: var(--font-lineHeight-100);
+  letter-spacing: 0em;
+  text-indent: 0px;
+  
+}    
+

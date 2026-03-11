@@ -1,0 +1,498 @@
+@import "smart-password-input.scss";
+
+@mixin move-label($top, $left) {
+  top: calc($top);
+  left: calc($left);
+}
+
+@mixin label-for-size($size) {
+  @extend .input-label-type-#{$size}; // Small buttons don't have labels
+  left:  var(--input-space-paddingH-#{$size});
+  color: var(--input-label-color-text-#{$size});
+}
+
+@mixin icon-for-size($size, $isLeading) {
+  height: var(--input-icon-size-height-#{$size});
+  width: var(--input-icon-size-width-#{$size});
+
+  min-height: var(--input-icon-size-height-#{$size});
+  min-width: var(--input-icon-size-width-#{$size});
+
+  @if $isLeading {
+    margin-right: var(--input-space-gap-#{$size});
+  }
+  @else {
+    margin-left: var(--input-space-gap-#{$size});
+  }
+
+  background-color: var(--input-color-icon-clear);
+}
+
+@mixin input-no-text($size) {
+  // No value AND is focused
+  &:focus {
+    & + label {
+      @extend .input-label-type-large-focused;
+      @include move-label(var(--input-label-space-paddingT-large-focused), var(--input-space-paddingH-large));
+    }
+  }
+
+  & ~ .clear-input-trigger {
+    display: none;
+  }
+}
+
+@mixin input-has-text($size) {
+  color: var(--input-textField-color-text);
+
+  // "Clear" icon
+  & ~ .clear-input-trigger {
+    display: unset;
+    cursor: pointer;
+  }
+
+  & + label {
+    @extend .input-label-type-large-focused;
+    @include move-label(var(--input-label-space-paddingT-large-focused), var(--input-space-paddingH-large));
+
+    transform: none;
+  }
+}
+
+@mixin input($size) {
+  @extend .input-textField-type-#{$size};
+
+  flex-grow: 1;
+  min-width: 0;
+  transition: none;
+  caret-color: black;
+
+  // Override browser autofill styles
+  box-shadow: none !important;
+
+  // Important! Enforces the height style below, otherwise
+  // padding is not included in the calculations.
+  box-sizing: border-box;
+  min-height: var(--input-size-minHeight-#{$size});
+
+  // Bootstrap ugh
+  border: none;
+  outline: none;
+  border-radius: var(--input-shape-borderRadius-#{$size});
+
+  // Bootstrap
+  margin: 0;
+
+  padding: 0;
+  padding-top: var(--input-textField-space-paddingT-noLabel-#{$size});
+  padding-bottom: var(--input-textField-space-paddingB-noLabel-#{$size});
+
+  &.input-has-label {
+    padding-top: var(--input-textField-space-paddingT-#{$size});
+    padding-bottom: var(--input-textField-space-paddingB-#{$size});
+  }
+
+  &:-webkit-autofill {
+    box-shadow: 0 0 0 1000px #fff inset !important;
+  }
+
+  // Bootstrap
+  &:focus {
+    box-shadow: none;
+  }
+
+  // When input has a value
+  &:not(:placeholder-shown) {
+    @include input-has-text($size);
+  }
+
+  // Input DOES NOT have a value
+  &:not(:not(:placeholder-shown)) {
+    @include input-no-text($size);
+  }
+
+  &:required:invalid:focus {
+    color: var(--input-textField-color-text);
+  }
+
+  & + label {
+    @extend .type-body-large;
+    @include label-for-size($size);
+
+    position: absolute;
+    margin: 0;
+
+    // Vertically align center
+    top: var(--input-label-space-paddingT-#{$size});
+
+    pointer-events: none;
+    transition: all 0.2s ease-in, padding 1ms;
+
+    max-width: calc(100% - (var(--input-space-paddingH-#{$size})*2));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    // Small inputs do not have labels, enforce it at the CSS level
+    @if $size == "small" {
+      display: none;
+    }
+  }
+
+  &::placeholder {
+    color: var(--input-placeholder-color-text);
+  }
+
+  &.input-has-label:not(:focus) {
+    &::placeholder { color: transparent; }
+  }
+}
+
+@mixin input-multiLine($size) {
+  @include input($size);
+
+  height: unset;
+  resize: vertical;
+  overflow: hidden; // Hides the scrollbar, user can still "scroll" using arrow-keys
+
+  // Textarea will render text even inside padding. As a workaround, we use
+  // border to force "padding" at the top, so it doesn't conflict with label.
+  // See: https://stackoverflow.com/questions/42631947/maintaining-a-padding-inside-of-text-area
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+
+  // Bootstrap
+  border: none;
+  border-color: transparent !important;
+  border-top: solid var(--input-textField-space-paddingT-multiLine-#{$size}) transparent;
+
+  &.input-has-label {
+    border-top-width: var(--input-textField-space-paddingT-large) !important;
+  }
+
+  & + label {
+    top: var(--input-label-space-paddingT-large);
+    transform: none;
+  }
+
+  &:focus {
+    & + label {
+      top: var(--input-label-space-paddingT-large-focused);
+    }
+  }
+}
+
+// Parent div to hold input, label, help text, etc.
+@mixin input-container($size) {
+  display: flex;
+  flex-direction: column;
+
+  .clear-input-trigger {
+    @include icon-for-size($size, false);
+
+    z-index: 9999;
+    display: none;  // Prevents showing until user types something
+  }
+
+  input[readonly] {
+    cursor: pointer;
+    background-color: inherit;
+    border-color: inherit;
+  }
+}
+
+@mixin input-helper-text($variant) {
+  @extend .input-helperText-type;
+
+  display: flex;
+
+  min-height: var(--input-helperText-size-iconWidth);
+  margin-top: var(--input-helperText-space-marginT);
+
+  color: var(--input-helperText-color-text-#{$variant});
+
+  span[class^="icon-"] {
+    background-color: var(--input-helperText-color-icon-#{$variant});
+
+    width: var(--input-helperText-size-iconHeight);
+    height: var(--input-helperText-size-iconWidth);
+
+    min-width: var(--input-helperText-size-iconHeight);
+    min-height: var(--input-helperText-size-iconWidth);
+
+    min-width: var(--input-helperText-size-iconHeight);
+    min-height: var(--input-helperText-size-iconWidth);
+
+    margin-right: var(--input-helperText-space-gap);
+  }
+}
+
+// Holds leading icon, textfield, trailing icon/clear input trigger
+@mixin input-inner-container($size) {
+  position: relative;
+
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+
+  align-items: center;
+
+  outline: solid var(--input-shape-borderWidth-#{$size}) var(--input-color-border);
+  border-radius: var(--input-shape-borderRadius-#{$size});
+
+  background-color: var(--input-color-bgSurface);
+
+  padding-left: var(--input-space-paddingH-#{$size});
+  padding-right: var(--input-space-paddingH-#{$size});
+
+  .lds-dropdown-list & {
+    border-radius: 0;
+  }
+
+  &:hover:not(.input-inner-container-disable) {
+    outline-color: var(--input-color-border-hover);
+  }
+
+  &.focused, &:focus-within, &:active:not(.input-inner-container-disable) {
+    outline-width: var(--input-shape-borderWidth-focused);
+    outline-color: var(--input-color-border-focused);
+  }
+
+  // When the input is not focused and not active
+  &:not(:focus-within):not(:active) {
+    // If this class is not present, then hide the clear input trigger
+    &:not(.persist-clear-input-trigger) {
+      .clear-input-trigger { display: none; }
+    }
+  }
+
+  // Start icon nudges on the absolutely-positioned label
+  &.has-leading-icon {
+    label {
+      left: calc(var(--input-space-paddingH-large) + var(--input-icon-size-width-#{$size}) + var(--input-space-gap-#{$size})) !important;
+    }
+  }
+
+  // Icons appearing BEFORE input
+  .icon-leading {
+    @include icon-for-size($size, true);
+    background-color: var(--input-color-icon-leading);
+  }
+
+  // Icons appearing AFTER input
+  .icon-trailing {
+    @include icon-for-size($size, false);
+    background-color: var(--input-color-icon-trailing);
+  }
+
+  // Inside dropdowns, we have a different border styling
+  .lds-dropdown-list & {
+    &, &:focus-within, &:active:not(.input-inner-container-disable) {
+      outline-width: var(--dropdown-search-shape-borderWidthB);
+      outline-color: var(--dropdown-search-color-border);
+    }
+  }
+}
+
+@mixin input-inner-container-multiline($size) {
+  // @include input-inner-container($size);
+
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+
+  textarea {
+    padding-left: var(--input-space-paddingH-#{$size});
+    padding-right: var(--input-space-paddingH-#{$size});
+  }
+}
+
+@mixin input-outer-label($size) {
+  @extend .input-label-type-#{$size};
+
+  &.lds-input-outer-label-top {
+    margin-bottom: var(--input-space-marginT-label-#{$size});
+  }
+}
+
+.lds-input-outer-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+/**
+ * Holds the input + clear icon, and anything else that needs
+ * to be in-line with the textfield.
+**/
+.input-inner-container-small {
+  @include input-inner-container("small")
+}
+
+.input-inner-container-medium {
+  @include input-inner-container("medium")
+}
+
+.input-inner-container-large {
+  @include input-inner-container("large")
+}
+
+.input-inner-container-multiLine-small {
+  @include input-inner-container-multiline("small");
+}
+
+.input-inner-container-multiLine-medium {
+  @include input-inner-container-multiline("medium");
+}
+
+.input-inner-container-multiLine-large {
+  @include input-inner-container-multiline("large");
+}
+
+.input-inner-container-critical {
+  outline-color: var(--input-color-border-critical) !important;
+}
+
+.input-inner-container-disable {
+  outline-color: var(--input-color-border-disable);
+  background-color: var(--input-color-bgSurface-disable) !important;
+}
+
+/** Containers that hold the input-inner-container-X and helper text **/
+.input-container-small {
+  @include input-container("small");
+}
+
+.input-container-medium {
+  @include input-container("medium");
+}
+
+.input-container-large {
+  @include input-container("large");
+}
+
+/** Container that holds multiple input-container-X, for example inside a larger form. **/
+.input-group-vertical {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--inputGroup-space-gapV);
+}
+
+.input-group-horizontal {
+  display: flex;
+  flex-direction: row;
+  gap: var(--inputGroup-space-gapH);
+}
+
+.lds-input-small {
+  @include input("small")
+}
+
+.lds-input-medium {
+  @include input("medium")
+}
+
+.lds-input-large {
+  @include input("large")
+}
+
+.input-multiLine-small {
+  @include input-multiLine("small")
+}
+
+.input-multiLine-medium {
+  @include input-multiLine("medium")
+}
+
+.input-multiLine-large {
+  @include input-multiLine("large")
+}
+
+.input-disable, .input-disable[disabled], .input-disable[readonly] {
+  cursor: not-allowed;
+  pointer-events: none;
+  resize: none;
+
+  background-color: var(--input-color-bgSurface-disable) !important;
+
+  color: var(--input-textField-color-text-disable) !important;
+
+  & + label {
+    color: var(--input-label-color-text-disable)
+  }
+
+  // Force showing placeholder only for small inputs
+  &::placeholder:not(:not(.lds-input-small)) {
+    color: var(--input-placeholder-color-text-disable);
+  }
+
+  // Can't delete when input is disabled!
+  & ~ .clear-input-trigger {
+    display: none !important;
+  }
+}
+
+/* Use this to NOT SHOW a helper text while maintaining gap. */
+.input-helperText-none {
+  @include input-helper-text("info");
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.input-helperText-hidden { display: none }
+.input-helperText-info { @include input-helper-text("info"); }
+.input-helperText-success { @include input-helper-text("success"); }
+.input-helperText-warning { @include input-helper-text("warning"); }
+.input-helperText-critical { @include input-helper-text("critical"); }
+
+.lds-input-outer-label-small {
+  @include input-outer-label("small")
+}
+
+.lds-input-outer-label-medium {
+  @include input-outer-label("medium")
+}
+
+.lds-input-outer-label-large {
+  @include input-outer-label("large")
+}
+
+/** TODO Move unrelated stuff below into separate file **/
+
+input[readonly].dropdown-input-with-label-no-data + label {
+  transition-delay: 0.2s;
+}
+
+// explicitly here since it's not being picked up by .input-container-medium:not(:last-child)
+.crm-dropdown .input-container-medium {
+  margin-bottom: calc(var(--inputGroup-space-gapV));
+}
+
+.sf-input-left-column {
+  padding-right: calc(var(--modal-modalBody-space-gapH)/2);
+}
+
+.sf-input-right-column {
+  padding-left: calc(var(--modal-modalBody-space-gapH)/2);
+}
+
+.sf-input-group {
+  margin-bottom: var(--inputGroup-space-gapV);
+}
+
+.sf-input-group textarea {
+  min-height: var(--input-size-minHeight-large);
+}
+
+.sf-input-group.sf-form-fields-core {
+  &:last-child, &:nth-last-child(1) {
+    margin-bottom: var(--space-xLarge);
+  }
+}
+
+.sf-input-group.sf-form-fields-optional {
+  &:last-child, &:nth-last-child(2) {
+    margin-bottom: 0;
+  }
+}

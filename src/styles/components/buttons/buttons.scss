@@ -1,0 +1,202 @@
+/**
+* This workaround is needed because LDS button-groups are too big in certain areas,
+* such as the Timeline/Map group in Facet Search/Mapping screens. Once the header
+* is re-designed, we can deprecate and remove this.
+*/
+.TEMPORARY-MIN-WIDTH-ZERO {
+  min-width: 0 !important;
+}
+
+.TEMPORARY-BUTTON-LIKE-TAB-PADDING {
+  padding: 6px 9px 6px !important;
+  margin-right: 4px;
+}
+
+// end hacks
+
+@mixin base-styles($size) {
+  padding: var(--button-space-paddingV-#{$size}) var(--button-space-paddingH-#{$size});
+  min-width: var(--button-size-minWidth-#{$size});
+
+  border: none;
+
+  outline-style: solid;
+  outline-width: var(--button-shape-borderWidth-#{$size});
+  border-radius: var(--button-shape-borderRadius-#{$size});
+
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  overflow-x: hidden;
+
+  gap: var(--button-space-gap-#{$size});
+
+  // Wildcard -- catch any icons using this convention
+  span[class^="icon-"] {
+    width: var(--button-size-iconWidth-#{$size});
+    height: var(--button-size-iconHeight-#{$size});
+
+    min-width: var(--button-size-iconWidth-#{$size});
+    min-height: var(--button-size-iconHeight-#{$size});
+  }
+
+  .button-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 1;
+  }
+}
+
+@mixin active-styles-for($color) {
+  color: var(--button-color-text-#{$color}-pressed);
+  outline-color: var(--button-color-border-#{$color}-pressed);
+  background-color: var(--button-color-bgFill-#{$color}-pressed);
+
+  span[class^="icon-"] {
+    background-color: var(--button-color-icon-#{$color}-hover);
+  }
+}
+
+@mixin color-styles($color) {
+  color: var(--button-color-text-#{$color});
+  outline-color: var(--button-color-border-#{$color});
+  background-color: var(--button-color-bgFill-#{$color});
+
+  span[class^="icon-"] {
+    background-color: var(--button-color-icon-#{$color});
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--button-color-text-#{$color}-hover);
+    outline-color: var(--button-color-border-#{$color}-hover);
+    background-color: var(--button-color-bgFill-#{$color}-hover);
+  }
+
+  &:active {
+    @include active-styles-for($color);
+  }
+}
+
+@mixin disabled-button-styles {
+  color: var(--button-color-text-disable);
+  outline-color: var(--button-color-border-disable);
+  background-color: var(--button-color-bgFill-disable);
+}
+
+.button-xSmall {
+  @include base-styles("xSmall");
+  @extend .button-type-xSmall;
+}
+
+.button-small {
+  @include base-styles("small");
+  @extend .button-type-small;
+}
+
+.button-medium {
+  @include base-styles("medium");
+  @extend .button-type-medium;
+}
+
+.button-large {
+  @include base-styles("large");
+  @extend .button-type-large;
+}
+
+.button-primary {
+  @include color-styles("primary");
+
+  // When inside a button group, the active state
+  // color scheme should be adopted
+  &.selected {
+    @include active-styles-for("primary");
+  }
+}
+
+.button-secondary {
+  @include color-styles("secondary");
+
+  // When inside a button group, the active state
+  // color scheme should be adopted
+  &.selected {
+    @include active-styles-for("secondary");
+  }
+}
+
+.button-plain {
+  @include color-styles("secondary");
+  background-color: transparent;
+  outline: none;
+
+  // When inside a button group, the active state
+  // color scheme should be adopted
+  &.selected {
+    @include active-styles-for("secondary");
+  }
+
+  &:hover, &:active {
+    background-color: transparent;
+  }
+}
+
+.button-critical {
+  @include color-styles("critical");
+
+  // When inside a button group, the active state
+  // color scheme should be adopted
+  &.selected {
+    @include active-styles-for("critical");
+  }
+}
+
+.button-disable {
+  @include disabled-button-styles;
+  cursor: not-allowed;
+  pointer-events: none;
+
+  span[class^="icon-"] {
+    background-color: var(--button-color-icon-disable);
+  }
+
+  &:hover {
+    @include disabled-button-styles;
+  }
+
+  &:active {
+    @include disabled-button-styles;
+
+    span[class^="icon-"] {
+      background-color: var(--button-color-icon-disable);
+    }
+  }
+}
+
+
+.button-container:has(.button-disable) {
+  cursor: not-allowed; /* ensure cursor style if .button-disable is present */
+}
+
+
+.flag-event-button {
+  @extend .button-small;
+  @extend .button-secondary;
+}
+
+.flagged-event-button {
+  @extend .button-small;
+  @extend .button-primary;
+
+  @include active-styles-for("primary");
+}
+
+a.action-link, a.action-link:visited {
+  cursor: pointer;
+  white-space: nowrap;
+}

@@ -1,0 +1,334 @@
+@mixin base-icon($name) {
+  display: inline-block;
+
+  mask-image: url("../../images/icons/#{$name}.svg");
+  mask-repeat: no-repeat;
+  -webkit-mask-image: url("../../images/icons/#{$name}.svg");
+  -webkit-mask-repeat: no-repeat;
+
+  background-image: none;
+}
+
+
+@mixin special-icon($name) {
+  display: inline-block;
+  background-color: transparent;
+  background-image: url("../../images/icons/special/#{$name}.svg");
+  background-position: unset;
+
+  background-repeat: no-repeat;
+
+  // fixed dimensions for special-icons as per Lulu
+  height: 56px;
+  min-height: 56px;
+  min-width: 56px;
+  width: 56px;
+
+}
+
+/*
+* GOOD FOR ICONS THAT REQUIRE FILLED AND OUTLINE -- FOR OTHER ICON TYPES, SEE:
+*
+*   $specialIcons
+    OR
+    $alias-searches-icon
+*
+* To add more icons, simply append to a given array.
+* If a variant doesn't exist (such as how "delete" does not have filled yet),
+* simply copy/paste the outlined variant and rename it "X-filled.svg".
+*
+* All icons exist under app/assets/images/icons/
+*/
+// Ensure that you break the icons into smaller, logical groups to avoid jenkins call stack overflow
+
+// Basic UI Icons
+$basic-icons:
+  "account",
+  "activity",
+  "arrow-down",
+  "arrow-up",
+  "arrow-triangle-down",
+  "arrow-triangle-up",
+  "arrow-triangle-right",
+  "attribute-search",
+  "calendar",
+  "cancel",
+  "checkbox",
+  "checkbox-indeterminate",
+  "checkmark",
+  "clear",
+  "collapse-horizontal",
+  "delete",
+  "drag",
+  "edit",
+  "email",
+  "entity",
+  "exit",
+  "expand-horizontal",
+  "filter",
+  "help",
+  "home",
+  "info",
+  "link-external",
+  "list",
+  "list-edit",
+  "lock",
+  "placeholder",
+  "plus",
+  "radio",
+  "search",
+  "settings",
+  "star",
+  "visibility-on",
+  "visibility-off",
+  ;
+
+// Navigation Icons
+$navigation-icons:
+  "chevron-down",
+  "chevron-down-centered",
+  "chevron-left",
+  "chevron-right",
+  "chevron-up",
+  "chevron-up-centered",
+  ;
+
+// Status & State Icons
+$status-icons:
+  "critical",
+  "exclamation",
+  "flag",
+  "happy",
+  "off",
+  "sad",
+  "success",
+  "warning",
+  ;
+
+// Business Domain Icons
+$business-icons:
+  "company",
+  "company_relationship",
+  "dashboard",
+  "feeds",
+  "globe",
+  "map",
+  "mapping",
+  "microscope",
+  "newcomer",
+  "phase",
+  "team",
+  "trial_status",
+  "variable",
+  ;
+
+// External Service Icons
+$service-icons:
+  "salesforce-v1",
+  "salesforce-v2",
+  "hubspot",
+  "drug-sponsor",
+  ;
+
+// Zymewire Icons
+$zymewire-icons:
+  "zymewire-alias",
+  "zymewire-entity-values",
+  "zymewire-organizations",
+  "zymewire-conditions",
+  "zymewire-trials",
+  "zymewire-therapies",
+  ;
+
+// Zapyrus Icons
+$zapyrus-icons:
+  "zapyrus-alias",
+  "zapyrus-entity-values",
+  "zapyrus-organizations",
+  "zapyrus-conditions",
+  "zapyrus-trials",
+  "zapyrus-medical_technologies",
+  ;
+
+// Zebricks Icons
+$zebra-icons:
+  "zebra-alias",
+  "zebra-entity-values",
+  "zebra-organizations",
+  "zebra-conditions",
+  "zebra-therapies",
+  ;
+
+$clinwire-icons:
+  "clinwire-alias",
+  "clinwire-entity-values",
+  ;
+
+// Mixin to generate icon classes for a given list
+@mixin generate-icon-classes($icon-list) {
+  @each $iconName in $icon-list {
+    span.icon-#{$iconName},
+    div.icon-#{$iconName} {
+      @include base-icon("#{$iconName}-outline");
+    }
+
+    span.icon-#{$iconName}-filled,
+    div.icon-#{$iconName}-filled {
+      @include base-icon("#{$iconName}-filled");
+    }
+  }
+}
+
+// Generate classes for each group
+@include generate-icon-classes($basic-icons);
+@include generate-icon-classes($navigation-icons);
+@include generate-icon-classes($status-icons);
+@include generate-icon-classes($business-icons);
+@include generate-icon-classes($service-icons);
+@include generate-icon-classes($zymewire-icons);
+@include generate-icon-classes($zapyrus-icons);
+@include generate-icon-classes($zebra-icons);
+@include generate-icon-classes($clinwire-icons);
+
+// TODO: When we settle on this icon solution we should move this to a Supernova variable
+$brandedIcons:
+  "zapyrus-alias" #FAD316,
+;
+
+@each $iconName, $brandColor in $brandedIcons {
+  span.icon-#{$iconName} {
+    background-color: $brandColor !important;
+  }
+
+  span.icon-#{$iconName}-filled {
+    background-color: $brandColor !important;
+  }
+}
+
+/*
+* FOR FILLED AND OUTLINE TYPE ICONS, SEE:
+*
+*   $basic-icons
+*
+* To add more icons, simply append to this array.
+* All icons exist under app/assets/images/icons/
+*/
+
+$specialIcons:
+        "special-construct",
+        "special-destruct",
+        "special-success",
+        "special-fail",
+        "special-salesforce",
+;
+
+@each $iconName in $specialIcons {
+  span.icon-#{$iconName} {
+    @include special-icon("#{$iconName}");
+  }
+}
+
+
+/*
+* ALIAS SEARCHES BUTTON ICONS
+* These use a special mixin that loads SVGs directly as background images
+* to preserve gradients and complex styling that would be lost with mask-image
+*/
+
+@mixin alias-searches-icon($name) {
+  background-color: transparent !important;
+  background-image: url("../../images/icons/#{$name}.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+$brands:
+        "zapyrus",
+        "clinwire",
+        "zebra",
+        "zymewire",
+;
+
+$alias-searches-icons:
+        "alias-searches-button",
+;
+
+@each $brand in $brands {
+  @each $icon in $alias-searches-icons {
+    span.icon-#{$brand}-#{$icon} {
+      @include alias-searches-icon("#{$brand}-#{$icon}");
+    }
+  }
+}
+
+.color-icon  [class^=icon-]{
+  background: var(--color-icon);
+}
+
+@mixin lds-icon() {
+  span[class^="icon-"] {
+    @content;
+  }
+}
+
+@mixin lds-icon-leading() {
+  span[class^="icon-"] {
+    &:first-child {
+      @content;
+    }
+  }
+}
+
+@mixin lds-icon-trailing() {
+  span[class^="icon-"] {
+    &:last-child {
+      @content;
+    }
+  }
+}
+
+/* For rendering icons inside a "button-like" container */
+@mixin icon-container() {
+  cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  @content;
+}
+
+/* Icons with titles should show pointer cursor */
+.icon-hover {
+  cursor: pointer;
+}
+
+.icon-salesforce-v2-lit {
+  background-color: var(--color-icon-special-sf) !important;
+}
+
+.icon-salesforce-v2-unlit {
+  background-color: var(--color-icon-special-sf-none) !important;
+}
+
+.icon-hubspot-lit {
+  background-color: var(--color-icon-special-hs) !important;
+}
+
+.icon-hubspot-unlit {
+  background-color: var(--color-icon-special-hs-none) !important;
+}
+
+.icon-drug-sponsor-lit {
+  background-color: var(--color-icon-special-ds) !important;
+}
+
+.icon-drug-sponsor-unlit {
+  background-color: var(--color-icon-special-ds-none) !important;
+}
+
+.icon-drug-sponsor.non-sponsor {
+  background-color: var(--color-icon-disable) !important;
+}

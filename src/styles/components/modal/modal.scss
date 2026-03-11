@@ -1,0 +1,145 @@
+.lds-modal-backdrop {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+
+  position: fixed;
+  background-color: var(--color-bgFill-special-overlay);
+
+  top: 0;
+  bottom: 0;
+
+  left: 0;
+  right: 0;
+
+  z-index: 9000;
+}
+
+.lds-modal-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.lds-modal-header {
+  @extend .modal-modalHeader-type-heading;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  box-sizing: border-box;
+  width: 100%;
+
+  background-color: var(--modal-modalHeader-color-bgSurface);
+  color: var(--modal-modalHeader-color-text);
+
+  border-radius: var(--modal-shape-borderRadius);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+
+  padding: var(--modal-modalHeader-space-paddingV) var(--modal-modalHeader-space-paddingH);
+
+  .lds-modal-header-trailingAction {
+    @include icon-container() {
+      width: var(--modal-modalHeader-size-iconContainerW);
+      height: var(--modal-modalHeader-size-iconContainerH);
+      border-radius: var(--modal-modalHeader-shape-iconContainerRadius);
+
+      background-color: var(--modal-modalHeader-color-iconContainer);
+
+      &:hover { background-color: var(--modal-modalHeader-color-iconContainer-hover); }
+      &:active { background-color: var(--modal-modalHeader-color-iconContainer-pressed); }
+    }
+
+    .icon-trailing {
+      min-width: var(--modal-modalHeader-size-iconWidth);
+      min-height: var(--modal-modalHeader-size-iconHeight);
+
+      background-color: var(--modal-modalHeader-color-icon);
+    }
+  }
+}
+
+.lds-modal-body {
+  // Your existing styles. We need to override the flex-direction here.
+  &, & p {
+    @extend .type-body-medium;
+  }
+
+  & p, & form {
+     margin-bottom: 0;
+  }
+
+  background-color: var(--modal-modalBody-color-bgSurface);
+  padding: var(--modal-modalBody-space-paddingV) var(--modal-modalBody-space-paddingH);
+  gap: var(--modal-modalBody-space-gapV);
+  overflow-y: auto;
+}
+
+#download_primo_pl_modal {
+  & p {
+    align-self: baseline;
+  }
+}
+
+.lds-modal-body-height {
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.lds-modal-footer {
+  display: flex;
+  flex-direction: column;
+
+  background-color: var(--modal-modalFooter-color-bgSurface);
+
+  border-top: solid var(--modal-modalFooter-shape-borderWidthT) var(--modal-modalFooter-color-border);
+  border-radius: var(--modal-shape-borderRadius);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+
+  padding: var(--modal-modalFooter-space-paddingV) var(--modal-modalFooter-space-paddingH);
+}
+
+.modal-success-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--modal-modalBody-space-gapV);
+
+  .lists_modal_nav_link {
+    vertical-align: middle;
+    margin: 0;
+  }
+
+  .generic-modal-header {
+    align-self: center;
+    text-align: center;
+  }
+
+  * {
+    @extend .type-body-medium;
+  }
+}
+
+// we could try using
+//
+//   scrollbar-gutter: stable;
+//
+// on the body, but it is a new spec (2024) so not widely supported at this time:
+// https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-gutter
+body.modal-open {
+  overflow: hidden !important;
+  padding-right: var(--modal-open-scrollbar-width, 0px);
+}
+
+body.modal-open .search_bar_inner {
+  transform: translateX(calc(var(--modal-open-scrollbar-width) / -2));
+}
+
+.legacy-modal-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}

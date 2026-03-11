@@ -1,0 +1,10 @@
+
+:root {
+    /* Default box shadow */
+    --color-shadow-default: 0 0 16px 0 rgba(0,0,0,0.1);  
+    /* Branded box shadow */
+    --color-shadow-brand: 0 0 8px 0 rgba(220,240,249,1);  
+    --scrollBar-thumb-color-shadow: inset 0 0 10px 10px rgba(204,204,205,1);  
+    --datePicker-color-shadow: var(--color-shadow-default);  
+    --menu-container-color-shadow: var(--color-shadow-default);  
+}
