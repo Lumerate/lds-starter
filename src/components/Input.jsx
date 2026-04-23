@@ -85,12 +85,19 @@ const Input = (
   const regularInput = !jsxInput && !multiLine;
   const multiLineInput = !jsxInput && multiLine;
 
+  // Native controls like color/date/time always have a value and render their own widget,
+  // so the floating label + clear-icon pattern doesn't apply.
+  const nonTextTypes = ["color", "date", "datetime-local", "file", "month", "time", "week"];
+  const isNonTextInput = nonTextTypes.includes(type);
+  const effectiveLabelPosition = isNonTextInput ? "top" : labelPosition;
+  const effectiveShowClearIcon = isNonTextInput ? false : showClearIcon;
+
   const parentClass = "input-container-" + size;
 
   const innerContainerClasses = [`input-inner-container-${size}`, `input-inner-container-${variant}`];
 
   const inputClasses = [`lds-input-${size}`, `input-${variant}`];
-  const showLabelInside = showLabel && labelPosition === "inside" && (multiLineInput || size === "large");
+  const showLabelInside = showLabel && effectiveLabelPosition === "inside" && (multiLineInput || size === "large");
 
   if (className) {
     inputClasses.push(className);
@@ -174,7 +181,7 @@ const Input = (
     return null;
   };
 
-  const showOuterLabelTop = showLabel && labelPosition === "top";
+  const showOuterLabelTop = showLabel && effectiveLabelPosition === "top";
   const outerLabelClassNames = ["lds-input-outer-label-" + size];
 
   if (showOuterLabelTop) {
@@ -193,7 +200,7 @@ const Input = (
         {renderInput()}
 
         {showLabelInside && <label>{label || placeholder}</label>}
-        {showClearIcon && !multiLineInput && !readOnly && (
+        {effectiveShowClearIcon && !multiLineInput && !readOnly && (
           <span
             className="icon-clear-filled clear-input-trigger"
             onClick={clearInput}
