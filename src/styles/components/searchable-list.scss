@@ -1,0 +1,44 @@
+.searchable-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--color-gray-300);
+  border-radius: 8px;
+  padding: 12px;
+  background-color: var(--color-gray-50);
+}
+
+.searchable-list-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.searchable-list-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.searchable-list-item {
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--color-gray-900);
+  font-size: 14px;
+
+  &:hover {
+    background-color: var(--color-gray-200);
+  }
+}
+
+.searchable-list-empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  color: var(--color-gray-700);
+  font-size: 14px;
+}
